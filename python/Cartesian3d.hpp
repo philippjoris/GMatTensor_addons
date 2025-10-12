@@ -18,6 +18,7 @@ auto construct_Array_3d(M& self)
     self.def_property_readonly("shape", &T::shape, "Shape of array.");
     self.def_property_readonly("shape_tensor2", &T::shape_tensor2, "Array of rank 2 tensors.");
     self.def_property_readonly("shape_tensor4", &T::shape_tensor4, "Array of rank 4 tensors.");
+    self.def_property_readonly("O1", &T::O1, "Array of 1st-order null tensors.");
     self.def_property_readonly("O2", &T::O2, "Array of 2nd-order null tensors.");
     self.def_property_readonly("O4", &T::O4, "Array of 4th-order null tensors.");
     self.def_property_readonly("I2", &T::I2, "Array of 2nd-order unit tensors.");
@@ -244,6 +245,29 @@ void d3_logs(M& module)
 }
 
 template <class R, class T, class M>
+void d3_A2_dot_B1(M& module)
+{
+    module.def(
+        "A2_dot_B1",
+        static_cast<T (*)(const R&, const T&)>(&GMatTensor::Cartesian3d::A2_dot_B1),
+        "Product 'A . B' of a (array of) tensor(s).",
+        py::arg("A"),
+        py::arg("B"));
+}
+
+template <class R, class T, class M>
+void d3_A2_dot_B1_ret(M& module)
+{
+    module.def(
+        "A2_dot_B1",
+        static_cast<void (*)(const R&, const T&, T&)>(&GMatTensor::Cartesian3d::A2_dot_B1),
+        "Product 'A . B' of a (array of) tensor(s).",
+        py::arg("A"),
+        py::arg("B"),
+        py::arg("ret"));
+}
+
+template <class R, class T, class M>
 void d3_A2_dot_A2T(M& module)
 {
     module.def(
@@ -402,6 +426,7 @@ void init_Cartesian3d(py::module& m)
 
     // Unit tensors
 
+    m.def("O1", &M::O1, "First order null tensor.");
     m.def("O2", &M::O2, "Second order null tensor.");
     m.def("O4", &M::O4, "Fourth order null tensor.");
     m.def("I2", &M::I2, "Second order unit tensor.");
@@ -513,6 +538,16 @@ void init_Cartesian3d(py::module& m)
     d3_logs<xt::pytensor<double, 3>, xt::pytensor<double, 3>>(m);
     d3_logs<xt::pytensor<double, 2>, xt::pytensor<double, 2>>(m);
 
+    d3_A2_dot_B1<xt::pytensor<double, 5>, xt::pytensor<double, 4>>(m);
+    d3_A2_dot_B1<xt::pytensor<double, 4>, xt::pytensor<double, 3>>(m);
+    d3_A2_dot_B1<xt::pytensor<double, 3>, xt::pytensor<double, 2>>(m);
+    d3_A2_dot_B1<xt::pytensor<double, 2>, xt::pytensor<double, 1>>(m);
+
+    d3_A2_dot_B1_ret<xt::pytensor<double, 5>, xt::pytensor<double, 4>>(m);
+    d3_A2_dot_B1_ret<xt::pytensor<double, 4>, xt::pytensor<double, 3>>(m);
+    d3_A2_dot_B1_ret<xt::pytensor<double, 3>, xt::pytensor<double, 2>>(m);
+    d3_A2_dot_B1_ret<xt::pytensor<double, 2>, xt::pytensor<double, 1>>(m);    
+
     d3_A2_dot_A2T<xt::pytensor<double, 5>, xt::pytensor<double, 5>>(m);
     d3_A2_dot_A2T<xt::pytensor<double, 4>, xt::pytensor<double, 4>>(m);
     d3_A2_dot_A2T<xt::pytensor<double, 3>, xt::pytensor<double, 3>>(m);
@@ -585,10 +620,10 @@ void init_Cartesian3d(py::module& m)
 
     // Array
 
-    py::class_<M::Array<0>> array0d(m, "Array0d");
-    py::class_<M::Array<1>> array1d(m, "Array1d");
-    py::class_<M::Array<2>> array2d(m, "Array2d");
-    py::class_<M::Array<3>> array3d(m, "Array3d");
+    py::class_<M::Array<0>> array0d(m, "Array0d", py::module_local());
+    py::class_<M::Array<1>> array1d(m, "Array1d", py::module_local());
+    py::class_<M::Array<2>> array2d(m, "Array2d", py::module_local());
+    py::class_<M::Array<3>> array3d(m, "Array3d", py::module_local());
 
     construct_Array_3d<M::Array<0>>(array0d);
     construct_Array_3d<M::Array<1>>(array1d);

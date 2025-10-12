@@ -39,7 +39,7 @@ namespace pointer {
 /**
  * See Cartesian2d::O1()
  *
- * @param ret output 2nd order tensor
+ * @param ret output 1st order tensor
  */
 template <class T>
 inline void O1(T* ret)
@@ -1033,7 +1033,7 @@ public:
     }
 
     /**
-     * Shape of an array of 1st-order tensors (vectors).
+     * Shape of an array of first-order tensors (vectors).
      *
      * @return List of size #rank + 1.
      */
@@ -1065,7 +1065,7 @@ public:
     /**
      * Array of Cartesian zero vectors.
      *
-     * @return [shape(), ndim]
+     * @return [shape(), 2]
      */
     array_type::tensor<double, N + 1> O1() const
     {

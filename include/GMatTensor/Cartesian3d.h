@@ -175,6 +175,17 @@ inline int dsyevj3(double A[3][3], double Q[3][3], double w[3])
 } // namespace detail
 
 /**
+ * See Cartesian2d::O1()
+ *
+ * @param ret output 1st order tensor
+ */
+template <class T>
+inline void O1(T* ret)
+{
+    std::fill(ret, ret + 3, T(0));
+}
+
+/**
  * See Cartesian3d::O2()
  *
  * @param ret output 2nd order tensor
@@ -528,6 +539,22 @@ inline void A4_dot_B2(const T* A, const T* B, T* ret)
 }
 
 /**
+ * See Cartesian2d::A2_dot_B1()
+ *
+ * @param A 2nd order tensor
+ * @param B 1st order tensor
+ * @param ret output 1st order tensor
+ */
+template <class T>
+inline void A2_dot_B1(const T* A, const T* B, T* ret)
+{
+    ret[0] = A[0] * B[0] + A[1] * B[1] +  A[2] * B[2];
+    ret[1] = A[3] * B[0] + A[4] * B[1] +  A[5] * B[2];
+    ret[2] = A[6] * B[0] + A[7] * B[1] +  A[8] * B[2];
+}
+
+
+/**
  * See Cartesian3d::A2_dot_B2()
  *
  * @param A 2nd order tensor
@@ -755,6 +782,16 @@ inline array_type::tensor<double, 4> Random4()
 {
     array_type::tensor<double, 4> ret = xt::random::randn<double>({3, 3, 3, 3});
     return ret;
+}
+
+/**
+ * 1st-order null tensor (all components equal to zero).
+ *
+ * @return [3] array.
+ */
+inline array_type::tensor<double, 1> O1()
+{
+    return xt::zeros<double>({3});
 }
 
 /**
@@ -1262,6 +1299,44 @@ inline void A2_dot_A2T(const T& A, R& ret)
  *
  * or in index notation
  *
+ * \f$ C_{i} = A_{ij} B_{j} \f$
+ *
+ * To write to allocated data use A2_dot_B1(const T& A, const T& B, R& ret).
+ *
+ * @param A [..., 3, 3] array.
+ * @param B [..., 3] array.
+ * @return [..., 3] array.
+ */
+template <class T, class V>
+inline auto A2_dot_B1(const T& A, const V& B)
+{
+    return detail::impl_A2<T, 3>::B1_ret1(A, B, [](const auto& a, const auto& b, const auto& r) {
+        return pointer::A2_dot_B1(a, b, r);
+    });
+}
+
+/**
+ * Same as A2_dot_B1(const T& A, const T& B) but writes to externally allocated output.
+ *
+ * @param A [..., 3, 3] array.
+ * @param B [..., 3] array.
+ * @param ret output [..., 3] array.
+ */
+template <class T, class V, class R>
+inline void A2_dot_B1(const T& A, const V& B, R& ret)
+{
+    detail::impl_A2<T, 3>::B1_ret1(A, B, ret, [](const auto& a, const auto& b, const auto& r) {
+        return pointer::A2_dot_B1(a, b, r);
+    });
+}
+
+/**
+ * Dot-product (single tensor contraction)
+ *
+ * \f$ C = A \cdot B \f$
+ *
+ * or in index notation
+ *
  * \f$ C_{ik} = A_{ij} B_{jk} \f$
  *
  * To write to allocated data use A2_dot_B2(const T& A, const T& B, R& ret).
@@ -1496,6 +1571,16 @@ public:
     }
 
     /**
+     * Shape of the array of first-order tensors (vectors).
+     *
+     * @return List of size #rank + 1.
+     */
+    const std::array<size_t, N + 1>& shape_tensor1() const
+    {
+        return m_shape_tensor1;
+    }    
+
+    /**
      * Shape of the array of second-order tensors.
      *
      * @return List of size #rank + 2.
@@ -1513,6 +1598,16 @@ public:
     const std::array<size_t, N + 4>& shape_tensor4() const
     {
         return m_shape_tensor4;
+    }
+
+    /**
+     * Array of Cartesian3d::O1()
+     *
+     * @return [shape(), 3]
+     */
+    array_type::tensor<double, N + 1> O1() const
+    {
+        return xt::zeros<double>(m_shape_tensor1);
     }
 
     /**
@@ -1647,8 +1742,10 @@ protected:
     {
         m_shape = shape;
         size_t nd = m_ndim;
+        std::copy(m_shape.begin(), m_shape.end(), m_shape_tensor1.begin());
         std::copy(m_shape.begin(), m_shape.end(), m_shape_tensor2.begin());
         std::copy(m_shape.begin(), m_shape.end(), m_shape_tensor4.begin());
+        std::fill(m_shape_tensor1.begin() + N, m_shape_tensor1.end(), nd);
         std::fill(m_shape_tensor2.begin() + N, m_shape_tensor2.end(), nd);
         std::fill(m_shape_tensor4.begin() + N, m_shape_tensor4.end(), nd);
         m_size = std::accumulate(m_shape.begin(), m_shape.end(), 1, std::multiplies<size_t>());
@@ -1656,6 +1753,9 @@ protected:
 
     /** Number of dimensions of tensors. */
     static constexpr size_t m_ndim = 3;
+
+    /** Storage stride for 1st-order tensors (\f$ 3^1 \f$). */
+    static constexpr size_t m_stride_tensor1 = 3;    
 
     /** Storage stride for 2nd-order tensors (\f$ 3^2 \f$). */
     static constexpr size_t m_stride_tensor2 = 9;
@@ -1668,6 +1768,9 @@ protected:
 
     /** Shape of the array (of scalars). */
     std::array<size_t, N> m_shape;
+
+    /** Shape of an array of 2nd-order tensors == [#m_shape, 3]. */
+    std::array<size_t, N + 1> m_shape_tensor1;    
 
     /** Shape of an array of 2nd-order tensors == [#m_shape, 3, 3]. */
     std::array<size_t, N + 2> m_shape_tensor2;
