@@ -857,9 +857,9 @@ inline array_type::tensor<double, 2> I2()
  *
  * @return [3, 3, 3, 3] array.
  */
-inline array_type::tensor<double, 4> II()
+inline xt::xtensor<double, 4> II()
 {
-    array_type::tensor<double, 4> ret = xt::empty<double>({3, 3, 3, 3});
+    xt::xtensor<double, 4> ret = xt::empty<double>({3, 3, 3, 3});
     pointer::II(ret.data());
     return ret;
 }
@@ -882,9 +882,9 @@ inline array_type::tensor<double, 4> II()
  *
  * @return [3, 3, 3, 3] array.
  */
-inline array_type::tensor<double, 4> I4()
+inline xt::xtensor<double, 4> I4()
 {
-    array_type::tensor<double, 4> ret = xt::empty<double>({3, 3, 3, 3});
+    xt::xtensor<double, 4> ret = xt::empty<double>({3, 3, 3, 3});
     pointer::I4(ret.data());
     return ret;
 }
@@ -907,9 +907,9 @@ inline array_type::tensor<double, 4> I4()
  *
  * @return [3, 3, 3, 3] array.
  */
-inline array_type::tensor<double, 4> I4rt()
+inline xt::xtensor<double, 4> I4rt()
 {
-    array_type::tensor<double, 4> ret = xt::empty<double>({3, 3, 3, 3});
+    xt::xtensor<double, 4> ret = xt::empty<double>({3, 3, 3, 3});
     pointer::I4rt(ret.data());
     return ret;
 }
@@ -932,9 +932,9 @@ inline array_type::tensor<double, 4> I4rt()
  *
  * @return [3, 3, 3, 3] array.
  */
-inline array_type::tensor<double, 4> I4s()
+inline xt::xtensor<double, 4> I4s()
 {
-    array_type::tensor<double, 4> ret = xt::empty<double>({3, 3, 3, 3});
+    xt::xtensor<double, 4> ret = xt::empty<double>({3, 3, 3, 3});
     pointer::I4s(ret.data());
     return ret;
 }
@@ -953,9 +953,9 @@ inline array_type::tensor<double, 4> I4s()
  *
  * @return [3, 3, 3, 3] array.
  */
-inline array_type::tensor<double, 4> I4d()
+inline xt::xtensor<double, 4> I4d()
 {
-    array_type::tensor<double, 4> ret = xt::empty<double>({3, 3, 3, 3});
+    xt::xtensor<double, 4> ret = xt::empty<double>({3, 3, 3, 3});
     pointer::I4d(ret.data());
     return ret;
 }
@@ -1605,7 +1605,7 @@ public:
      *
      * @return [shape(), 3]
      */
-    array_type::tensor<double, N + 1> O1() const
+    xt::xtensor<double, N + 1> O1() const
     {
         return xt::zeros<double>(m_shape_tensor1);
     }
@@ -1615,7 +1615,7 @@ public:
      *
      * @return [shape(), 3, 3]
      */
-    array_type::tensor<double, N + 2> O2() const
+    xt::xtensor<double, N + 2> O2() const
     {
         return xt::zeros<double>(m_shape_tensor2);
     }
@@ -1625,7 +1625,7 @@ public:
      *
      * @return [shape(), 3, 3, 3, 3]
      */
-    array_type::tensor<double, N + 4> O4() const
+    xt::xtensor<double, N + 4> O4() const
     {
         return xt::zeros<double>(m_shape_tensor4);
     }
@@ -1635,12 +1635,12 @@ public:
      *
      * @return [shape(), 3, 3]
      */
-    array_type::tensor<double, N + 2> I2() const
+    xt::xtensor<double, N + 2> I2() const
     {
         array_type::tensor<double, N + 2> ret = xt::empty<double>(m_shape_tensor2);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian3d::pointer::I2(&ret.flat(i * m_stride_tensor2));
         }
 
@@ -1652,12 +1652,12 @@ public:
      *
      * @return [shape(), 3, 3, 3, 3]
      */
-    array_type::tensor<double, N + 4> II() const
+    xt::xtensor<double, N + 4> II() const
     {
-        array_type::tensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
+        xt::xtensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian3d::pointer::II(&ret.flat(i * m_stride_tensor4));
         }
 
@@ -1669,12 +1669,12 @@ public:
      *
      * @return [shape(), 3, 3, 3, 3]
      */
-    array_type::tensor<double, N + 4> I4() const
+    xt::xtensor<double, N + 4> I4() const
     {
-        array_type::tensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
+        xt::xtensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian3d::pointer::I4(&ret.flat(i * m_stride_tensor4));
         }
 
@@ -1686,12 +1686,12 @@ public:
      *
      * @return [shape(), 3, 3, 3, 3]
      */
-    array_type::tensor<double, N + 4> I4rt() const
+    xt::xtensor<double, N + 4> I4rt() const
     {
-        array_type::tensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
+        xt::xtensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian3d::pointer::I4rt(&ret.flat(i * m_stride_tensor4));
         }
 
@@ -1703,12 +1703,12 @@ public:
      *
      * @return [shape(), 3, 3, 3, 3]
      */
-    array_type::tensor<double, N + 4> I4s() const
+    xt::xtensor<double, N + 4> I4s() const
     {
-        array_type::tensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
+        xt::xtensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian3d::pointer::I4s(&ret.flat(i * m_stride_tensor4));
         }
 
@@ -1720,12 +1720,12 @@ public:
      *
      * @return [shape(), 3, 3, 3, 3]
      */
-    array_type::tensor<double, N + 4> I4d() const
+    xt::xtensor<double, N + 4> I4d() const
     {
-        array_type::tensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
+        xt::xtensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian3d::pointer::I4d(&ret.flat(i * m_stride_tensor4));
         }
 

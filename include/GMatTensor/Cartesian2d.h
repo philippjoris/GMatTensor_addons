@@ -1102,7 +1102,7 @@ public:
         array_type::tensor<double, N + 2> ret = xt::empty<double>(m_shape_tensor2);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian2d::pointer::I2(&ret.flat(i * m_stride_tensor2));
         }
 
@@ -1119,7 +1119,7 @@ public:
         array_type::tensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian2d::pointer::II(&ret.flat(i * m_stride_tensor4));
         }
 
@@ -1136,7 +1136,7 @@ public:
         array_type::tensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian2d::pointer::I4(&ret.flat(i * m_stride_tensor4));
         }
 
@@ -1153,7 +1153,7 @@ public:
         array_type::tensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian2d::pointer::I4rt(&ret.flat(i * m_stride_tensor4));
         }
 
@@ -1170,7 +1170,7 @@ public:
         array_type::tensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian2d::pointer::I4s(&ret.flat(i * m_stride_tensor4));
         }
 
@@ -1187,7 +1187,7 @@ public:
         array_type::tensor<double, N + 4> ret = xt::empty<double>(m_shape_tensor4);
 
 #pragma omp parallel for
-        for (size_t i = 0; i < m_size; ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)m_size; ++i) {
             Cartesian2d::pointer::I4d(&ret.flat(i * m_stride_tensor4));
         }
 

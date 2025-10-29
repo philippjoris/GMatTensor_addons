@@ -91,7 +91,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(A, toShapeT2(A.shape())));
         GMATTENSOR_ASSERT(xt::has_shape(ret, toShapeT0(A.shape())));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             ret.flat(i) = func(&A.flat(i * stride2));
         }
     }
@@ -107,7 +107,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(A, toShapeT2(A.shape())));
         return_type ret = return_type::from_shape(toShapeT0(A.shape()));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             ret.flat(i) = func(&A.flat(i * stride2));
         }
         return ret;
@@ -123,7 +123,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT2(B.shape())));
         GMATTENSOR_ASSERT(xt::has_shape(ret, toShapeT0(A.shape())));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             ret.flat(i) = func(&A.flat(i * stride2), &B.flat(i * stride2));
         }
     }
@@ -136,7 +136,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT2(A.shape())));
         return_type ret = return_type::from_shape(toShapeT0(A.shape()));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             ret.flat(i) = func(&A.flat(i * stride2), &B.flat(i * stride2));
         }
         return ret;
@@ -152,7 +152,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT1(B.shape())));
         GMATTENSOR_ASSERT(xt::has_shape(ret, toShapeT1(A.shape())));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride2), &B.flat(i * stride1), &ret.flat(i * stride1));
         }
     }
@@ -165,7 +165,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT1(B.shape())));
         return_type ret = return_type::from_shape(toShapeT1(B.shape()));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride2), &B.flat(i * stride1), &ret.flat(i * stride1));
         }
         return ret;
@@ -181,7 +181,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT2(B.shape())));
         GMATTENSOR_ASSERT(xt::has_shape(ret, toShapeT2(A.shape())));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride2), &B.flat(i * stride2), &ret.flat(i * stride2));
         }
     }
@@ -194,7 +194,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT2(A.shape())));
         return_type ret = return_type::from_shape(toShapeT2(A.shape()));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride2), &B.flat(i * stride2), &ret.flat(i * stride2));
         }
         return ret;
@@ -210,7 +210,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT2(B.shape())));
         GMATTENSOR_ASSERT(xt::has_shape(ret, toShapeT4(A.shape())));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride2), &B.flat(i * stride2), &ret.flat(i * stride4));
         }
     }
@@ -223,7 +223,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT2(A.shape())));
         return_type ret = return_type::from_shape(toShapeT4(A.shape()));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride2), &B.flat(i * stride2), &ret.flat(i * stride4));
         }
         return ret;
@@ -238,7 +238,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(A, toShapeT2(A.shape())));
         GMATTENSOR_ASSERT(xt::has_shape(ret, toShapeT2(A.shape())));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride2), &ret.flat(i * stride2));
         }
     }
@@ -250,7 +250,7 @@ struct impl_A2 {
         GMATTENSOR_ASSERT(xt::has_shape(A, toShapeT2(A.shape())));
         return_type ret = return_type::from_shape(toShapeT2(A.shape()));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride2), &ret.flat(i * stride2));
         }
         return ret;
@@ -324,7 +324,7 @@ struct impl_A4 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT2(A.shape())));
         GMATTENSOR_ASSERT(xt::has_shape(ret, toShapeT2(A.shape())));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride4), &B.flat(i * stride2), &ret.flat(i * stride2));
         }
     }
@@ -337,7 +337,7 @@ struct impl_A4 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT2(A.shape())));
         return_type ret = return_type::from_shape(toShapeT2(A.shape()));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride4), &B.flat(i * stride2), &ret.flat(i * stride2));
         }
         return ret;
@@ -353,7 +353,7 @@ struct impl_A4 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT2(A.shape())));
         GMATTENSOR_ASSERT(xt::has_shape(ret, toShapeT4(A.shape())));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride4), &B.flat(i * stride2), &ret.flat(i * stride4));
         }
     }
@@ -366,7 +366,7 @@ struct impl_A4 {
         GMATTENSOR_ASSERT(xt::has_shape(B, toShapeT2(A.shape())));
         return_type ret = return_type::from_shape(toShapeT4(A.shape()));
 #pragma omp parallel for
-        for (size_t i = 0; i < toSizeT0(A.shape()); ++i) {
+        for (ptrdiff_t i = 0; i < (ptrdiff_t)toSizeT0(A.shape()); ++i) {
             func(&A.flat(i * stride4), &B.flat(i * stride2), &ret.flat(i * stride4));
         }
         return ret;
